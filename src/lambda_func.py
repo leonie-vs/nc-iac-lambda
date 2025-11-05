@@ -1,5 +1,3 @@
-# Creating Lambdas with the Console
-
 import random
 import boto3
 from datetime import datetime, timezone
