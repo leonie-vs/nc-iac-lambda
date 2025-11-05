@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 # S3 bucket
 s3 = boto3.client('s3', 'eu-west-2')
-bucket_name = 'roll_dice_log'
+bucket_name = 'roll-dice-log'
 
 # Function to upload dice roll log file to bucket
 def upload_log_file(content, bucket, key):
@@ -24,7 +24,7 @@ def lambda_handler(event, context):
     
     timestamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     content = f"{timestamp}: {result}"
-    key = f"dice_rolla_{timestamp}.txt"
+    key = f"dice_roll_{timestamp}.txt"
 
     upload_log_file(content, bucket_name, key)
 
