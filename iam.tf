@@ -25,7 +25,19 @@ resource "aws_iam_policy" "lambda_s3_logs" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "lambda_attach_policy" {
+resource "aws_iam_policy" "lambda_s3_read" {
+  name   = "roll_dice_s3_read_policy"
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["s3:GetObject"]
+      Resource = "arn:aws:s3:::roll-dice-log/*"
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_attach_write_policy" {
   role       = aws_iam_role.lambda_roll_dice.name
   policy_arn = aws_iam_policy.lambda_s3_logs.arn
 }
@@ -33,4 +45,9 @@ resource "aws_iam_role_policy_attachment" "lambda_attach_policy" {
 resource "aws_iam_role_policy_attachment" "lambda_attach_cloudwatch" {
   role       = aws_iam_role.lambda_roll_dice.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_attach_read_policy" {
+  role       = aws_iam_role.lambda_roll_dice.name
+  policy_arn = aws_iam_policy.lambda_s3_read.arn
 }

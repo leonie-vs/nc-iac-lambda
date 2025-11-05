@@ -8,3 +8,4 @@ def test_returns_monster_specified_in_event():
     result = lambda_handler(event, {})
     assert result['index'] == 'giant-badger'
     assert type(result) == dict
+

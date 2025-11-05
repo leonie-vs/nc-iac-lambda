@@ -8,11 +8,7 @@ bucket_name = 'roll-dice-log'
 
 # Function to upload dice roll log file to bucket
 def upload_log_file(content, bucket, key):
-    try:
-        s3.head_object(Bucket=bucket, Key=key)
-        print(f"A monster with this name already exists in {key}!")
-    except:
-        s3.put_object(Bucket=bucket, Key=key, Body=content)
+    s3.put_object(Bucket=bucket, Key=key, Body=content)
 
 # Lambda handler function roll_dice
 def lambda_handler(event, context):
